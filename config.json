@@ -1,6 +1,5 @@
 {
   "_readme": "Your Roku's own settings. tv = TV channels on the Roku, movies = movie channels on the Roku (both lists are channel keys from the site's lineup; anything not listed is left off). best / bestMovies = how many of each channel's most-watched tapes it airs live (smaller = only the best, repeats sooner). min/max = tape length limits in minutes (movies have their own). onDemand = how many tapes each channel lists in On Demand. hours = how far ahead the feed is written.",
-  "site": "https://evilfrank.com",
   "minMinutes": 4,
   "maxMinutes": 180,
   "hours": 36,
@@ -48,5 +47,10 @@
   "bestMovies": 70,
   "movieMinMinutes": 40,
   "movieMaxMinutes": 240,
-  "onDemand": 250
+  "onDemand": 250,
+  "sources": [
+    "https://raw.githubusercontent.com/xainjaya/evil-frank-tv/main/public",
+    "https://evilfrank.com"
+  ],
+  "_sources": "Where the tape lists come from, tried in order. The first is your website's GitHub repo (reliable from GitHub Actions); the second is the live site."
 }
