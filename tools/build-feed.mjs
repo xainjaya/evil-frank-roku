@@ -16,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONF = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
 const BASES = (process.env.SITE ? [process.env.SITE] : (CONF.sources || [CONF.site || 'https://evilfrank.com'])).map(x => x.replace(/\/$/, ''));
 const HEAD = { 'user-agent': 'Mozilla/5.0 (compatible; evil-frank-roku-feed)', accept: 'application/json,*/*' };
+const HOURS = CONF.hours || 36;
 let SITE = null;                       // the first source that answers is used for everything
 const get = async p => {
   for (let i = 0; i < 2; i++) for (const base of (SITE ? [SITE] : BASES)) {
