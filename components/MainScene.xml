@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <script type="text/brightscript" uri="pkg:/source/config.brs" />
+    <children>
+        <Rectangle id="bg" color="0x000000FF" width="1280" height="720" translation="[0,0]" />
+        <Video id="video" width="1280" height="720" translation="[0,0]" />
+
+        <Group id="card" visible="true">
+            <Rectangle color="0x000000FF" width="1280" height="720" translation="[0,0]" />
+            <Label id="cardTitle" width="1280" height="90" translation="[0,270]" horizontalAlignment="center" color="0xFF2A33FF" />
+            <Label id="cardSub" width="1180" height="120" translation="[50,370]" horizontalAlignment="center" wrap="true" color="0xBBBBBBFF" />
+        </Group>
+
+        <Group id="osd" visible="false">
+            <Rectangle color="0x000000C8" width="1280" height="190" translation="[0,530]" />
+            <Label id="osdCh" width="1180" height="40" translation="[50,545]" color="0xFF2A33FF" />
+            <Label id="osdTitle" width="1180" height="50" translation="[50,590]" color="0xFFFFFFFF" />
+            <Label id="osdNext" width="1180" height="40" translation="[50,650]" color="0xAAAAAAFF" />
+        </Group>
+
+        <Group id="guide" visible="false">
+            <Rectangle color="0x000000EE" width="620" height="720" translation="[0,0]" />
+            <Label id="listHead" width="560" height="50" translation="[30,24]" color="0xFF2A33FF" />
+            <LabelList id="list" translation="[30,84]" itemSize="[560,46]" numRows="11" color="0xCCCCCCFF" focusedColor="0xFFFFFFFF" />
+            <Label id="listHint" width="560" height="40" translation="[30,660]" color="0x888888FF" />
+        </Group>
+
+        <Timer id="tick" repeat="true" duration="1" />
+        <Timer id="osdTimer" repeat="false" duration="6" />
+    </children>
+</component>
