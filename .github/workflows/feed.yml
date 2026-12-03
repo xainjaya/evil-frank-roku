@@ -1,0 +1,31 @@
+name: Build feed
+# Rebuilds feed/*.json (the Roku app's own schedule) every 6 hours. The app reads ~36 hours ahead.
+# Run it by hand from Actions > Build feed > Run workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: feed
+  cancel-in-progress: true
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/build-feed.mjs
+      - name: Commit
+        run: |
+          git config user.name "evil-frank-roku-bot"
+          git config user.email "bot@evilfrank.com"
+          git add -A feed
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Feed"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push
