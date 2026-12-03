@@ -2,6 +2,7 @@
 // It borrows only the tape lists (the public catalog at evilfrank.com/catalog) and the channel names,
 // then runs every channel as a plain back-to-back shuffled playlist on its own clock.
 //
+// Tape lists come from config.json "sources" (the website's GitHub repo first, then evilfrank.com).
 //   feed/channels.json   channel list (numbered here, not copied from the site)
 //   feed/<k>.json        what airs on channel k for the next `hours` hours
 //   feed/od/<k>.json     On Demand: the channel's most-watched tapes, same-name copies collapsed
@@ -13,12 +14,19 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONF = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
-const SITE = (process.env.SITE || CONF.site).replace(/\/$/, '');
-const HOURS = CONF.hours || 36;
+const BASES = (process.env.SITE ? [process.env.SITE] : (CONF.sources || [CONF.site || 'https://evilfrank.com'])).map(x => x.replace(/\/$/, ''));
+const HEAD = { 'user-agent': 'Mozilla/5.0 (compatible; evil-frank-roku-feed)', accept: 'application/json,*/*' };
+let SITE = null;                       // the first source that answers is used for everything
+const get = async p => {
+  for (let i = 0; i < 2; i++) for (const base of (SITE ? [SITE] : BASES)) {
+    try { const r = await fetch(base + p, { headers: HEAD }); if (r.ok) { const j = await r.json(); SITE = base; return j; } console.log('  ' + base + p + ' -> HTTP ' + r.status); }
+    catch (e) { console.log('  ' + base + p + ' -> ' + (e.cause && e.cause.code || e.message)); }
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  return null;
+};
 
-const get = async p => { for (let i = 0; i < 3; i++) { try { const r = await fetch(SITE + p); if (r.ok) return await r.json(); } catch {} await new Promise(r => setTimeout(r, 1500)); } return null; };
-
-const lineup = await get('/lineup.json'); if (!lineup) { console.error('Could not read ' + SITE + '/lineup.json'); process.exit(1); }
+const lineup = await get('/lineup.json'); if (!lineup) { console.error('Could not read lineup.json from any source: ' + BASES.join(', ')); process.exit(1); }
 const index = await get('/catalog/index.json'); if (!index || !index.pools) { console.error('The site has no catalog yet (' + SITE + '/catalog/index.json). Run its Build catalog workflow first.'); process.exit(1); }
 
 const JUNK = new RegExp(lineup.junk, 'i');
