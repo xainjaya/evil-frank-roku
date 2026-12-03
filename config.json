@@ -1,9 +1,6 @@
 {
   "_readme": "Your Roku's own settings. tv = TV channels on the Roku, movies = movie channels on the Roku (both lists are channel keys from the site's lineup; anything not listed is left off). best / bestMovies = how many of each channel's most-watched tapes it airs live (smaller = only the best, repeats sooner). min/max = tape length limits in minutes (movies have their own). onDemand = how many tapes each channel lists in On Demand. hours = how far ahead the feed is written.",
-  "minMinutes": 4,
-  "maxMinutes": 180,
   "hours": 36,
-  "best": 80,
   "tv": [
     "ntbts",
     "nathan",
@@ -44,13 +41,35 @@
     "gangster",
     "cultcin"
   ],
-  "bestMovies": 70,
-  "movieMinMinutes": 40,
-  "movieMaxMinutes": 240,
   "onDemand": 250,
   "sources": [
     "https://raw.githubusercontent.com/xainjaya/evil-frank-tv/main/public",
     "https://evilfrank.com"
   ],
-  "_sources": "Where the tape lists come from, tried in order. The first is your website's GitHub repo (reliable from GitHub Actions); the second is the live site."
+  "_sources": "Where the tape lists come from, tried in order. The first is your website's GitHub repo (reliable from GitHub Actions); the second is the live site.",
+  "sync": false,
+  "_sync": "false = the Roku has its own schedule (this file's settings). true = copy the website's schedule exactly.",
+  "best": 60,
+  "bestMovies": 50,
+  "streamline": {
+    "_readme": "How every channel without its own rule is cleaned up: tapes outside the length limits are dropped, anything that looks like an extra/clip/promo is dropped (exclude), copies of the same title are collapsed, no single upload can supply more than perItem tapes, and then only the most-watched best/bestMovies remain.",
+    "minMinutes": 8,
+    "maxMinutes": 120,
+    "movieMinMinutes": 60,
+    "movieMaxMinutes": 240,
+    "perItem": 8,
+    "exclude": "\\bextras?\\b|bonus|behind the scenes|making of|interviews?|trailers?|promos?|sneak peek|outtakes?|bloopers?|compilations?|best of|top \\d+|\\bclips?\\b|deleted scenes?|featurettes?|commentar|bumpers?|\\bintros?\\b|opening|credits|theme song|teasers?|previews?|music video|\\bamv\\b|reaction|\\breview\\b|unboxing|gameplay|let.?s play|supercut|fan ?(made|film|edit)|parody|tribute|marathon|\\bcollection\\b|\\bpack\\b|season \\d+ (complete|full)|all episodes"
+  },
+  "rules": {
+    "ntbts": {
+      "_readme": "Nirvanna: only the real episodes (web series + TV show) and the movies. No extras, commentaries, interviews or press. Plays in order.",
+      "include": "S\\d{1,2}E\\d{1,3}|\\bNTBTS E\\d{2}\\b|the movie|dirties|operation[ ._-]?avalanche",
+      "exclude": "extras?|commentar|appearance|interview|gallery|press|q&a|vfx|update day|mega.?64|trailer|behind|\\bbts\\b|premiere|red carpet|talks|video games|outtakes|fest track|sundance|english full movie|webseries extras",
+      "minMinutes": 5,
+      "maxMinutes": 240,
+      "episodes": true,
+      "ordered": true,
+      "all": true
+    }
+  }
 }

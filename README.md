@@ -1,6 +1,6 @@
 # Evil Frank TV for Roku (its own app, its own schedule)
 
-A separate project from the website. It has 36 channels: Frank's cable box (Nirvanna, Nathan Fielder, the cartoon and kids channels) plus 15 movie channels. Each channel plays its 80 most-watched tapes (70 for movies) on its own clock, and there is a full On Demand section. It is not synced to evilfrank.com. It only borrows the website's public tape lists.
+A separate project from the website. It has 36 channels: Frank's cable box (Nirvanna, Nathan Fielder, the cartoon and kids channels) plus 15 movie channels, and a full On Demand section. It has its own schedule, separate from evilfrank.com (it only borrows the website's public tape lists). Nirvanna airs only the real episodes and the movies, in order; every other channel is trimmed to its best, cleanest tapes (no extras, clips, promos or duplicates).
 
 ## Set up (one time)
 1. **GitHub:** make a new **public** repo called `evil-frank-roku`. Upload everything in this folder to it (keep the folders: `tools/`, `.github/workflows/`, `feed/`, `config.json`).
@@ -15,9 +15,14 @@ A separate project from the website. It has 36 channels: Frank's cable box (Nirv
 ## Change what is on it
 Edit `config.json` in the repo, then run Build feed again:
 - `tv` / `movies`: the channel keys shown (keys come from the website's lineup; anything not listed is left off).
-- `best` / `bestMovies`: how many top tapes each channel airs (smaller = only the very best, repeats sooner).
+- `sync`: `false` (default) = a Roku-only schedule. `true` = copy the website's schedule exactly.
+- `streamline`: how every normal channel is cleaned up (length limits, the `exclude` word list, `perItem` cap per upload).
+- `rules`: hand-made per-channel rules. `ntbts` (Nirvanna) uses `include`/`exclude` patterns so only episodes and movies air.
+- `best` / `bestMovies`: how many top tapes each channel airs.
 - `onDemand`: how many tapes each channel lists in On Demand.
-- `minMinutes` / `maxMinutes` (and the `movie...` pair): tape length limits.
+- `minMinutes` / `maxMinutes` (and the `movie...` pair; only when `sync` is false): tape length limits.
+
+Sync note: the feed copies the schedule from whatever version of the site is on GitHub (`sources` in `config.json`), so it matches the live site once the site's latest files are deployed. A few tapes on the site are in formats Roku cannot play (.ogv, .webm); in sync mode those slots show "TAPE UNAVAILABLE" instead of being replaced, to stay in step with the site.
 
 ## Remote
 **Live TV:** Up/Down = channel up/down · OK or Left = channel list · Right = On Demand · * = show the banner · Back = exit
